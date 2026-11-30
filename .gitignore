@@ -1,0 +1,33 @@
+# Python virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment variables
+.env
+
+# Testing and linting
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Generated datasets
+data/raw/
+data/processed/
+
+# Spark generated files
+spark-warehouse/
+metastore_db/
+derby.log
+spark-events/
+checkpoints/
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Logs
+*.log
