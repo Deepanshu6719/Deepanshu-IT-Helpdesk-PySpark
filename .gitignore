@@ -31,3 +31,5 @@ checkpoints/
 
 # Logs
 *.log
+
+data/dirty/
