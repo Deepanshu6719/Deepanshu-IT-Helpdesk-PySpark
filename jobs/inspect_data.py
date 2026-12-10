@@ -44,6 +44,15 @@ def main():
 
         (tickets.groupBy("status").count().orderBy(col("count").desc()).show())
 
+        ticket_statuses = tickets.select("status").rdd
+        status_pairs = ticket_statuses.map(lambda row: (row["status"], 1))
+
+        print("Sample status pairs:", status_pairs.take(5))
+        status_counts = status_pairs.reduceByKey(lambda a, b: a + b)
+        print(
+            "RDD tickets by status:",
+            status_counts.takeOrdered(5, key=lambda pair: -pair[1]),
+        )
         print("\n----- TICKETS BY PRIORITY -----")
 
         (tickets.groupBy("priority").count().orderBy(col("count").desc()).show())
