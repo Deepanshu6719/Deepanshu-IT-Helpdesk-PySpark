@@ -38,3 +38,6 @@ data/dirty/
 
 # Generated Module 3 example output
 data/module3_examples/employees_parquet/
+
+AGENTS.md
+.env.example
