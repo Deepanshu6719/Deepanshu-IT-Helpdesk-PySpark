@@ -1,0 +1,10 @@
+[
+    {
+        "employee_code": "00042",
+        "tickets_resolved": 15
+    },
+    {
+        "employee_code": "00073",
+        "tickets_resolved": null
+    }
+]
