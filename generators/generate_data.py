@@ -1,4 +1,5 @@
 import csv
+import json
 import argparse
 import random
 from pathlib import Path
@@ -509,7 +510,14 @@ def write_csv(filename, fieldnames, records):
         writer.writerows(records)
 
     print(f"Generated {len(records)} records: {filename}")
+def write_jsonl(filename, records):
+    file_path = RAW_DATA_DIR / filename
 
+    with file_path.open("w", encoding="utf-8") as file:
+        for record in records:
+            file.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+    print(f"Generated {len(records)} records: {filename}")
 
 def random_datetime(start, end):
     total_seconds = int((end - start).total_seconds())
@@ -638,6 +646,7 @@ def main():
         ],
         tickets,
     )
+    write_jsonl("tickets.jsonl", tickets)
     write_csv(
         "ticket_comments.csv",
         [
